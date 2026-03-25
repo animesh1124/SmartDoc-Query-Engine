@@ -39,7 +39,7 @@ A minimal Retrieval-Augmented Generation (RAG) system that ingests a PDF, uses a
 
 ## Prerequisites
 
-- Python 3.9+
+- Python 3.11+
 - Node.js 16+
 - Docker and Docker Compose
 - OpenAI API key
