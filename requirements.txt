@@ -1,0 +1,17 @@
+# Backend dependencies
+fastapi>=0.104.0
+uvicorn>=0.23.2
+python-dotenv>=1.0.0
+python-multipart>=0.0.6
+faiss-cpu==1.7.4
+langchain>=0.0.308
+langchain-openai>=0.0.2
+langchain-core>=0.1.0
+openai>=1.2.0
+pyPDF2>=3.0.1
+tiktoken>=0.5.1
+PyJWT>=2.6.0
+pydantic>=2.4.2
+numpy==1.24.3
+langchain-community>=0.0.2
+starlette>=0.27.0

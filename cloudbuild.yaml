@@ -1,0 +1,25 @@
+steps:
+  # Build the container image
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'gcr.io/$PROJECT_ID/pdf-rag:latest', '.']
+
+  # Push the container image to Container Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/pdf-rag:latest']
+
+  # Deploy container image to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: 'gcloud'
+    args:
+      - 'run'
+      - 'deploy'
+      - 'pdf-rag'
+      - '--image=gcr.io/$PROJECT_ID/pdf-rag:latest'
+      - '--region=us-central1'
+      - '--platform=managed'
+      - '--allow-unauthenticated'
+      - '--memory=2Gi'
+      - '--set-env-vars=PYTHONPATH=/app,OPENAI_API_KEY=${_OPENAI_API_KEY},MODEL_NAME=gpt-4o-mini,EMBEDDING_MODEL=text-embedding-3-small,PDF_PATH=/app/data/vw.pdf'
+
+substitutions:
+  _OPENAI_API_KEY: "" 
